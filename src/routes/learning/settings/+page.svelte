@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Settings, Save, Lock, MapPip } from 'lucide-svelte';
+  import { Settings, Save, Lock, Map } from 'lucide-svelte';
 </script>
 
 <svelte:head><title>Academy Configuration — EmployPath</title></svelte:head>

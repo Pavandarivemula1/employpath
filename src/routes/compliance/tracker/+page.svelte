@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Scale, FileCheck, Anchor, MapPip } from 'lucide-svelte';
+  import { Scale, FileCheck, Anchor, Map } from 'lucide-svelte';
 
   const rules = [
     { title: 'Fair Labor Standards Act (FLSA)', type: 'Federal Labor Law', progress: 100, lastCheck: '2 days ago', strict: true },
@@ -20,7 +20,7 @@
       <p style="font-size:12px;color:var(--ink-muted);margin-top:4px;">Map internal policies against external governmental and jurisdictional requirements</p>
     </div>
     <div style="display:flex;gap:8px;">
-      <button class="btn btn-outline" style="font-size:12px;padding:8px 14px;"><MapPip size={14}/> Define Custom Jurisdiction</button>
+      <button class="btn btn-outline" style="font-size:12px;padding:8px 14px;"><Map size={14}/> Define Custom Jurisdiction</button>
     </div>
   </div>
 </div>
