@@ -4,7 +4,7 @@
   import './layout.css';
   import './landing.css';
   import Logo from '$lib/components/Logo.svelte';
-  import { Menu, X, ChevronDown, ChevronRight,
+  import { Menu, X, ChevronDown, ChevronRight, LayoutDashboard,
     Users, ClipboardList, DollarSign, Clock, CalendarOff,
     Database, Target, Heart, ShieldCheck, BarChart2,
     GraduationCap, Globe, Wallet, User, Smartphone, Plug,
@@ -39,6 +39,7 @@
   // ── ADP-inspired nav structure ─────────────────────────────────
 
   const products = [
+    { href:'/dashboard',    label:'Main Overview',      desc:'Central command center',icon: LayoutDashboard,color:'#1e293b' },
     { href:'/ats',          label:'Talent Acquisition', desc:'Hire smarter with AI', icon: Users,        color:'#2563eb' },
     { href:'/onboarding',   label:'Onboarding',         desc:'Automated new-hire flow',icon: ClipboardList,color:'#0d9488' },
     { href:'/payroll',      label:'Payroll',             desc:'Accurate payroll at scale',icon: DollarSign, color:'#059669' },

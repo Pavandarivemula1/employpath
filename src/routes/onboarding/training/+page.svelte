@@ -58,7 +58,7 @@
      <div style="flex:1;min-width:300px;background:rgba(0,0,0,0.02);border-left:1px solid var(--border);position:relative;display:flex;align-items:center;justify-content:center;">
         <div style="position:absolute;top:0;bottom:0;left:0;width:100px;background:linear-gradient(to right, var(--surface), transparent);pointer-events:none;"></div>
         <div style="width:100%;max-width:240px;display:flex;flex-direction:column;gap:12px;position:relative;z-index:1;">
-          <div style="width:100%;height:140px;background:var(--white);border:1px solid var(--border);border-radius:var(--r);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;" onmouseenter={e => (e.currentTarget as HTMLElement).style.borderColor='var(--accent)'} onmouseleave={e => (e.currentTarget as HTMLElement).style.borderColor='var(--border)'}>
+          <div role="presentation" style="width:100%;height:140px;background:var(--white);border:1px solid var(--border);border-radius:var(--r);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;" onmouseenter={e => (e.currentTarget as HTMLElement).style.borderColor='var(--accent)'} onmouseleave={e => (e.currentTarget as HTMLElement).style.borderColor='var(--border)'}>
             <PlayCircle size={40} style="color:var(--accent);opacity:0.8;"/>
           </div>
           <div style="width:100%;height:6px;background:var(--border);border-radius:100px;overflow:hidden;">
@@ -73,7 +73,7 @@
     
     <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(350px, 1fr));gap:16px;">
       {#each courses as course}
-        <div style="background:{course.lock ? 'rgba(0,0,0,0.01)' : 'var(--white)'};border:1px solid var(--border);border-radius:var(--r);padding:24px;position:relative;overflow:hidden;transition:all .2s;opacity:{course.lock ? '0.7' : '1'};" onmouseenter={e => { if(!course.lock) { (e.currentTarget as HTMLElement).style.transform='translateY(-2px)'; (e.currentTarget as HTMLElement).style.boxShadow='var(--shadow-md)'; } }} onmouseleave={e => { if(!course.lock) { (e.currentTarget as HTMLElement).style.transform='none'; (e.currentTarget as HTMLElement).style.boxShadow='none'; } }}>
+        <div role="presentation" style="background:{course.lock ? 'rgba(0,0,0,0.01)' : 'var(--white)'};border:1px solid var(--border);border-radius:var(--r);padding:24px;position:relative;overflow:hidden;transition:all .2s;opacity:{course.lock ? '0.7' : '1'};" onmouseenter={e => { if(!course.lock) { (e.currentTarget as HTMLElement).style.transform='translateY(-2px)'; (e.currentTarget as HTMLElement).style.boxShadow='var(--shadow-md)'; } }} onmouseleave={e => { if(!course.lock) { (e.currentTarget as HTMLElement).style.transform='none'; (e.currentTarget as HTMLElement).style.boxShadow='none'; } }}>
            
            {#if course.req}
              <div style="position:absolute;top:0;right:0;background:#fff1f2;border-bottom:1px solid #ffe4e6;border-left:1px solid #ffe4e6;color:#e11d48;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:4px 10px;border-bottom-left-radius:var(--r-sm);">

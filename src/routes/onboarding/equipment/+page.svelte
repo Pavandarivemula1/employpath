@@ -1,5 +1,5 @@
 <script lang="ts">
-  import PageHeader from '$lib/components/PageHeader.svelte';
+  import '../../landing.css';
   import { Laptop, Mouse, Monitor, PackageCheck, AlertTriangle, Cpu, HardDrive } from 'lucide-svelte';
 
   const equipments = [
@@ -10,81 +10,86 @@
 </script>
 
 <svelte:head>
-  <title>Equipment Allocation  EmployPath</title>
+  <title>Equipment Allocation — EmployPath</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 </svelte:head>
 
-<PageHeader 
-  title="IT Asset Allocation" 
-  subtitle="Provision hardware, track corporate asset assignments, and interface with procurement tickets automatically."
-  icon={Laptop}
-  color="teal"
-  breadcrumb={[
-    { label: 'Onboarding', href: '/onboarding' },
-    { label: 'Equipment', href: '/onboarding/equipment' }
-  ]}
-  primaryAction={{ label: 'Generate Procurement Request' }}
-/>
+<!-- Hero Section (ATS Style) -->
+<div style="background:var(--surface);padding:28px 32px 36px;position:relative;overflow:hidden;flex-shrink:0;border-bottom:1px solid var(--border);">
+  <div style="position:absolute;top:-80px;right:-80px;width:300px;height:300px;background:radial-gradient(circle,rgba(37,99,235,.07) 0%,transparent 70%);pointer-events:none;"></div>
+  <div style="position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <div>
+      <span class="section-label" style="color:var(--accent);display:block;margin-bottom:8px;">IT Asset Allocation</span>
+      <h1 style="font-family:'Instrument Serif',serif;font-size:clamp(20px,2.5vw,30px);color:var(--ink);line-height:1.1;letter-spacing:-.02em;">
+        Equipment <em style="color:var(--accent);">Provisioning</em>
+      </h1>
+      <p style="font-size:12px;color:var(--ink-muted);margin-top:4px;">Provision hardware, track corporate asset assignments, and interface with procurement tickets automatically.</p>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-accent" style="font-size:12px;padding:8px 14px;">Generate Procurement Request</button>
+    </div>
+  </div>
+</div>
 
-<div class="px-6 lg:px-8 py-8 max-w-5xl mx-auto space-y-8 pb-32">
-  
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-    <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm relative overflow-hidden group hover:border-blue-200 transition-colors">
-       <div class="absolute -right-12 -top-12 w-32 h-32 bg-blue-50 rounded-full blur-[40px] group-hover:bg-blue-100 transition-colors pointer-events-none"></div>
-       <div class="relative z-10 w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center mb-4 border border-blue-100">
-         <PackageCheck size={18} class="text-blue-600"/>
+<div style="padding:20px 32px 48px;display:flex;flex-direction:column;gap:24px;overflow-y:auto;flex:1;">
+
+  <div style="display:flex;gap:24px;flex-wrap:wrap;">
+    
+    <div role="presentation" style="flex:1;min-width:280px;background:var(--white);border-radius:var(--r-lg);border:1px solid var(--border);padding:24px;position:relative;overflow:hidden;box-shadow:var(--shadow-sm);transition:border-color .2s;" onmouseenter={e => (e.currentTarget as HTMLElement).style.borderColor='var(--accent)'} onmouseleave={e => (e.currentTarget as HTMLElement).style.borderColor='var(--border)'}>
+       <div style="position:absolute;top:-40px;right:-40px;width:120px;height:120px;background:radial-gradient(circle,rgba(37,99,235,.08) 0%,transparent 70%);pointer-events:none;transition:background .2s;"></div>
+       <div style="width:40px;height:40px;background:rgba(37,99,235,0.05);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;margin-bottom:16px;border:1px solid rgba(37,99,235,0.1);position:relative;z-index:1;">
+         <PackageCheck size={18} style="color:var(--accent);"/>
        </div>
-       <h3 class="text-sm font-black text-slate-500 uppercase tracking-widest relative z-10">Standard Dev Kit</h3>
-       <p class="text-3xl font-black text-slate-900 mt-1 relative z-10">$3,450</p>
-       <p class="text-xs font-medium text-slate-500 mt-2 relative z-10">Total CapEx for assigned role</p>
+       <h3 style="font-size:11px;font-weight:700;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.05em;position:relative;z-index:1;">Standard Dev Kit</h3>
+       <p style="font-size:28px;font-weight:700;color:var(--ink);margin-top:4px;position:relative;z-index:1;">$3,450</p>
+       <p style="font-size:11px;font-weight:500;color:var(--ink-muted);margin-top:8px;position:relative;z-index:1;">Total CapEx for assigned role</p>
     </div>
     
-    <div class="md:col-span-2 bg-white border border-slate-200 rounded-3xl p-6 flex flex-col justify-center sm:flex-row sm:items-center justify-between gap-6 shadow-sm">
-       <div>
-         <h3 class="text-base font-extrabold text-slate-900 mb-1">Shipping & Logistics</h3>
-         <p class="text-sm font-medium text-slate-500">Equipment is slated for dispatch to remote candidate address 5 days prior to joining date.</p>
-       </div>
-       <div class="shrink-0 bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col items-center">
-         <span class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">Dispatch Target</span>
-         <span class="text-lg font-black text-amber-600">Nov 12</span>
+    <div style="flex:2;min-width:320px;background:var(--white);border-radius:var(--r-lg);border:1px solid var(--border);padding:24px;display:flex;flex-direction:column;justify-content:center;box-shadow:var(--shadow-sm);">
+       <div style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;">
+         <div>
+           <h3 style="font-size:16px;font-weight:700;color:var(--ink);margin-bottom:4px;">Shipping & Logistics</h3>
+           <p style="font-size:12px;color:var(--ink-muted);line-height:1.5;max-width:300px;">Equipment is slated for dispatch to remote candidate address 5 days prior to joining date.</p>
+         </div>
+         <div style="flex-shrink:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);padding:16px;display:flex;flex-direction:column;align-items:center;">
+           <span style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-muted);margin-bottom:4px;">Dispatch Target</span>
+           <span style="font-size:18px;font-weight:700;color:#d97706;">Nov 12</span>
+         </div>
        </div>
     </div>
   </div>
 
-  <h3 class="text-lg font-extrabold text-slate-800 border-b border-slate-100 pb-4 pt-4">Assigned Baseline Inventory</h3>
+  <h3 style="border-bottom:1px solid var(--border);padding-bottom:16px;padding-top:16px;font-size:16px;font-weight:700;color:var(--ink);">Assigned Baseline Inventory</h3>
 
-  <div class="space-y-4">
+  <div style="display:flex;flex-direction:column;gap:16px;">
     {#each equipments as item}
-      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6 transition-all hover:border-slate-300">
-         <div class="flex items-center gap-4">
-            <div class="w-14 h-14 bg-slate-50 border border-slate-100 rounded-xl shadow-inner flex items-center justify-center text-slate-400 shrink-0">
+      <div role="presentation" style="background:var(--white);border:1px solid var(--border);border-radius:var(--r-sm);padding:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;box-shadow:var(--shadow-sm);transition:border-color .15s;" onmouseenter={e => (e.currentTarget as HTMLElement).style.borderColor='var(--accent)'} onmouseleave={e => (e.currentTarget as HTMLElement).style.borderColor='var(--border)'}>
+         <div style="display:flex;align-items:center;gap:16px;">
+            <div style="width:48px;height:48px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;color:var(--ink-muted);flex-shrink:0;">
                {#if item.name.includes('MacBook')} <Cpu size={24} strokeWidth={2}/>
                {:else if item.name.includes('Monitor')} <Monitor size={24} strokeWidth={2}/>
                {:else} <Mouse size={24} strokeWidth={2}/>
                {/if}
             </div>
             <div>
-               <h4 class="font-extrabold text-slate-900 text-[15px]">{item.name}</h4>
-               <p class="text-xs font-bold text-slate-500 mt-0.5">{item.specs}</p>
-               <span class="inline-flex mt-2 text-[10px] font-black uppercase tracking-widest bg-slate-100 text-slate-500 px-2 py-0.5 rounded-md border border-slate-200">
-                 {item.type}  {item.id}
+               <h4 style="font-size:14px;font-weight:700;color:var(--ink);">{item.name}</h4>
+               <p style="font-size:11px;font-weight:600;color:var(--ink-muted);margin-top:2px;">{item.specs}</p>
+               <span style="display:inline-block;margin-top:8px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:var(--surface);color:var(--ink-muted);padding:4px 8px;border-radius:var(--r-sm);border:1px solid var(--border);">
+                 {item.type} • {item.id}
                </span>
             </div>
          </div>
          
-         <div class="flex md:flex-col items-center md:items-end justify-between md:justify-center shrink-0">
+         <div style="display:flex;flex-direction:column;align-items:flex-end;justify-content:center;flex-shrink:0;">
             {#if item.status === 'Allocated'}
-              <span class="inline-flex text-[11px] font-black uppercase tracking-widest bg-emerald-50 text-emerald-700 px-3 py-1.5 rounded-lg border border-emerald-100">
-                {item.status}
-              </span>
+              <span class="risk-badge" style="background:#ecfdf5;color:#10b981;">{item.status}</span>
             {:else if item.status === 'Pending Delivery'}
-              <span class="inline-flex text-[11px] font-black uppercase tracking-widest bg-blue-50 text-blue-700 px-3 py-1.5 rounded-lg border border-blue-100">
-                {item.status}
-              </span>
+              <span class="risk-badge" style="background:#eff6ff;color:#2563eb;">{item.status}</span>
             {:else}
-              <span class="inline-flex text-[11px] font-black uppercase tracking-widest bg-rose-50 text-rose-700 px-3 py-1.5 rounded-lg border border-rose-100 flex items-center gap-1.5">
-                <AlertTriangle size={12}/> {item.status}
-              </span>
-              <button class="md:mt-2 text-xs font-bold text-rose-600 hover:underline">File Procurement IT Ticket</button>
+               <span class="risk-badge" style="background:#fff1f2;color:#e11d48;display:flex;align-items:center;gap:4px;">
+                 <AlertTriangle size={12}/> {item.status}
+               </span>
+              <button style="margin-top:8px;font-size:11px;font-weight:700;color:#e11d48;background:transparent;border:none;cursor:pointer;text-decoration:underline;">File Procurement IT Ticket</button>
             {/if}
          </div>
       </div>

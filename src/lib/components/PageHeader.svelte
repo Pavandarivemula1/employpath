@@ -13,17 +13,17 @@
     primaryAction, secondaryAction, breadcrumb
   }: Props = $props();
 
-  let btnClass = $derived('bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-600/20 text-white font-medium border border-transparent');
-  let iconBg = $derived('bg-blue-50 text-blue-600 border border-blue-100 shadow-sm');
+  let btnClass = $derived('bg-[var(--color-accent)] hover:bg-[var(--color-accent-glow)] shadow-md text-white font-medium border border-transparent');
+  let iconBg = $derived('bg-[var(--color-accent-soft)] text-[var(--color-accent)] border border-[var(--color-border)] shadow-sm');
 </script>
 
-<div class="bg-white/95 backdrop-blur-md border-b border-slate-200 px-6 sm:px-8 py-5 sm:py-6 sticky top-0 z-40 shrink-0">
+<div class="bg-[var(--color-white)] border-b border-[var(--color-border)] px-6 sm:px-8 py-5 sm:py-6 sticky top-0 z-40 shrink-0">
   <div class="max-w-7xl mx-auto">
     {#if breadcrumb}
-      <nav class="flex flex-wrap items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-slate-400 mb-3 sm:mb-4">
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[var(--color-ink-muted)] mb-3 sm:mb-4">
         {#each breadcrumb as crumb, i}
-          {#if i > 0}<span class="text-slate-300">/</span>{/if}
-          <a href={crumb.href} class="hover:text-blue-600 transition-colors">{crumb.label}</a>
+          {#if i > 0}<span class="text-[var(--color-border-dark)]">/</span>{/if}
+          <a href={crumb.href} class="hover:text-[var(--color-accent)] transition-colors">{crumb.label}</a>
         {/each}
       </nav>
     {/if}
@@ -33,20 +33,20 @@
           <Icon size={28} />
         </div>
         <div>
-          <h1 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight leading-none mb-1.5">{title}</h1>
+          <h1 class="text-2xl sm:text-3xl font-black text-[var(--color-ink)] tracking-tight leading-none mb-1.5">{title}</h1>
           {#if subtitle}
-            <p class="text-sm font-semibold text-slate-500 max-w-2xl text-balance">{subtitle}</p>
+            <p class="text-sm font-semibold text-[var(--color-ink-soft)] max-w-2xl text-balance">{subtitle}</p>
           {/if}
         </div>
       </div>
-      <div class="flex items-center flex-wrap gap-3 w-full lg:w-auto shrink-0 border-t lg:border-t-0 border-slate-100 pt-5 lg:pt-0">
+      <div class="flex items-center flex-wrap gap-3 w-full lg:w-auto shrink-0 border-t lg:border-t-0 border-[var(--color-border)] pt-5 lg:pt-0">
         {#if secondaryAction}
           {#if secondaryAction.href}
-            <a href={secondaryAction.href} class="flex-1 lg:flex-auto flex justify-center text-center px-4 sm:px-6 py-2.5 rounded-xl font-bold text-sm bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 shadow-sm transition-all">
+            <a href={secondaryAction.href} class="flex-1 lg:flex-auto flex justify-center text-center px-4 sm:px-6 py-2.5 rounded-xl font-bold text-sm bg-white border border-[var(--color-border-dark)] text-[var(--color-ink-soft)] hover:bg-[var(--color-surface)] shadow-sm transition-all">
               {secondaryAction.label}
             </a>
           {:else}
-            <button onclick={secondaryAction.onclick} class="flex-1 lg:flex-auto flex justify-center text-center px-4 sm:px-6 py-2.5 rounded-xl font-bold text-sm bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 shadow-sm transition-all">
+            <button onclick={secondaryAction.onclick} class="flex-1 lg:flex-auto flex justify-center text-center px-4 sm:px-6 py-2.5 rounded-xl font-bold text-sm bg-white border border-[var(--color-border-dark)] text-[var(--color-ink-soft)] hover:bg-[var(--color-surface)] shadow-sm transition-all">
               {secondaryAction.label}
             </button>
           {/if}
@@ -66,3 +66,4 @@
     </div>
   </div>
 </div>
+

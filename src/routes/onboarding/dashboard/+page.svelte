@@ -67,14 +67,14 @@
     {/each}
   </div>
 
-  <div class="preview-row" style="gap:24px;">
+  <div style="display:flex; gap:24px;">
     <!-- Active Joiners List -->
-    <div class="mini-card" style="flex:1;border-radius:var(--r-lg);">
-       <div class="mini-card-title" style="display:flex;justify-content:space-between;align-items:center;">
+    <div style="flex:1; background:var(--white); border-radius:var(--r-lg); padding:24px; border:1px solid var(--border); display:flex; flex-direction:column; box-shadow:var(--shadow-sm);">
+       <div class="mini-card-title" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
          Upcoming Joiners
-         <button style="background:transparent;border:none;color:var(--accent);font-size:11px;font-weight:600;cursor:pointer;outline:none;">View Roster</button>
+         <button style="background:transparent;border:1px solid var(--border);border-radius:var(--r-sm);color:var(--accent);font-size:11px;font-weight:600;padding:4px 8px;cursor:pointer;outline:none;transition:var(--surface) .2s;">View Roster</button>
        </div>
-       <div style="display:flex;flex-direction:column;gap:8px;">
+       <div style="display:flex;flex-direction:column;gap:8px;flex:1;">
          {#each upcomingJoiners as joiner}
            <div style="display:flex;align-items:center;justify-content:space-between;padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);cursor:pointer;transition:border-color .15s;" onmouseenter={e => (e.currentTarget as HTMLElement).style.borderColor='var(--accent)'} onmouseleave={e => (e.currentTarget as HTMLElement).style.borderColor='var(--border)'}>
               <div style="display:flex;align-items:center;gap:12px;">
@@ -95,14 +95,14 @@
     </div>
 
     <!-- Pending Action Items -->
-    <div style="flex:1;background:var(--surface);border-radius:var(--r-lg);padding:24px;position:relative;overflow:hidden;border:1px solid var(--border);">
+    <div style="flex:1;background:var(--surface);border-radius:var(--r-lg);padding:24px;position:relative;overflow:hidden;border:1px solid var(--border);display:flex;flex-direction:column;">
        <div style="position:absolute;bottom:-80px;right:-80px;width:250px;height:250px;background:radial-gradient(circle,rgba(37,99,235,.06) 0%,transparent 70%);pointer-events:none;"></div>
-       <div style="position:relative;z-index:1;">
-         <div class="mini-card-title" style="display:flex;justify-content:space-between;align-items:center;color:var(--ink);">
+       <div style="position:relative;z-index:1;display:flex;flex-direction:column;flex:1;">
+         <div class="mini-card-title" style="display:flex;justify-content:space-between;align-items:center;color:var(--ink);margin-bottom:16px;">
            Cross-Department Approvals
            <button style="background:transparent;border:1px solid var(--border);border-radius:var(--r-sm);color:var(--accent);font-size:11px;font-weight:600;padding:4px 8px;cursor:pointer;outline:none;">Go to Workflow</button>
          </div>
-         <div style="display:flex;flex-direction:column;gap:8px;">
+         <div style="display:flex;flex-direction:column;gap:8px;flex:1;">
            {#each pendingApprovals as approval}
              <div style="display:flex;align-items:flex-start;gap:12px;padding:14px;background:var(--white);border:1px solid var(--border);border-radius:var(--r-sm);cursor:pointer;transition:border-color .15s;" onmouseenter={e => (e.currentTarget as HTMLElement).style.borderColor='var(--accent)'} onmouseleave={e => (e.currentTarget as HTMLElement).style.borderColor='var(--border)'}>
                 <div style="margin-top:2px;width:8px;height:8px;border-radius:50%;background:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,0.2);"></div>
