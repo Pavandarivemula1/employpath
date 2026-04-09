@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { page } from '$app/stores';
+  import { page, navigating } from '$app/stores';
   import { slide } from 'svelte/transition';
   import './layout.css';
   import './landing.css';
@@ -16,6 +16,7 @@
   let mobileMenuOpen = $state(false);
   let openMenu = $state<string | null>(null);
   let { children } = $props();
+  let isLoading = $derived(!!$navigating);
 
   let currentPath = $derived($page.url.pathname);
   let isAuthRoute = $derived(currentPath.startsWith('/login') || currentPath.startsWith('/signup'));
@@ -288,33 +289,37 @@
 
 <!-- Dashboard / Internal App Layout -->
 {#if !isAuthRoute && !isPublicPage}
-  <div style="display:flex; flex:1; height:calc(100vh - 64px); margin-top:64px; width:100%; overflow:hidden; font-family:'DM Sans',sans-serif; background:var(--surface);">
-    
+  <div class="desktop-layout-wrapper">
     <!-- 1. The Global Parent Rail -->
-    <aside style="width:68px; background:var(--white); border-right:1px solid var(--border); display:flex; flex-direction:column; align-items:center; padding:16px 0; z-index:150; flex-shrink:0;">
-      <!-- Module Icons -->
-      <div style="display:flex; flex-direction:column; gap:12px; flex:1; overflow-y:auto; overflow-x:hidden; width:100%; align-items:center;">
+    <aside class="global-rail">
+      <div class="global-rail-content">
         {#each products as p}
-          <a href={p.href}
-             title={p.label}
-             style="width:40px; height:40px; border-radius:12px; background:{currentPath.startsWith(p.href) ? p.color + '18' : 'transparent'}; display:flex; align-items:center; justify-content:center; color:{currentPath.startsWith(p.href) ? p.color : 'var(--ink-muted)'}; transition:all .2s;"
-             onmouseenter={e=>{if(!currentPath.startsWith(p.href)){const t=e.currentTarget as HTMLElement;t.style.background='var(--surface)';t.style.color='var(--ink-soft)'}}}
-             onmouseleave={e=>{if(!currentPath.startsWith(p.href)){const t=e.currentTarget as HTMLElement;t.style.background='transparent';t.style.color='var(--ink-muted)'}}}
-          >
+          <a href={p.href} title={p.label} class="global-rail-item {currentPath.startsWith(p.href) ? 'active' : ''}" style="--item-color: {p.color};">
             <p.icon size={20} stroke-width={currentPath.startsWith(p.href) ? "2.5" : "2"} />
           </a>
         {/each}
       </div>
-      
-      <!-- Bottom Account/Settings row for Parent rail -->
-      <div style="margin-top:auto; padding-top:16px; border-top:1px solid var(--border); display:flex; flex-direction:column; gap:12px; align-items:center; width:100%;">
-        <button style="width:40px; height:40px; border-radius:50%; background:var(--surface); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--ink); font-weight:600; font-size:12px; cursor:pointer;" title="User Settings">SC</button>
+      <div class="global-rail-footer">
+        <button class="settings-btn" title="User Settings">SC</button>
       </div>
     </aside>
 
     <!-- App/Module Shell -->
-    <div bind:this={contentShell} style="flex:1; display:flex; flex-direction:column; overflow:hidden; position:relative;">
-      <main style="flex:1; display:flex; flex-direction:column; width:100%; height:100%;">
+    <div bind:this={contentShell} class="app-module-shell">
+      {#if isLoading}
+        <div class="structural-loader universal-skeleton">
+          <!-- Responsive Skeleton UI Layout -->
+          <div class="skeleton-header"></div>
+          <div class="skeleton-bento">
+             <div class="skel-box skel-large"></div>
+             <div class="skel-box skel-med"></div>
+             <div class="skel-box skel-small"></div>
+             <div class="skel-box skel-small"></div>
+             <div class="skel-box skel-med"></div>
+          </div>
+        </div>
+      {/if}
+      <main class="main-content" style="opacity: {isLoading ? '0' : '1'}; transition: opacity 0.2s;">
         {@render children?.()}
       </main>
     </div>
@@ -346,5 +351,44 @@
     :global(nav .nav-links)        { display: none !important; }
     :global(nav .nav-actions .btn:not(.mobile-ham)) { display: none !important; }
     :global(nav .mobile-ham)       { display: block !important; }
+  }
+
+  /* Responsive App Layout */
+  .desktop-layout-wrapper { display:flex; flex:1; height:calc(100vh - 64px); margin-top:64px; width:100%; overflow:hidden; font-family:'DM Sans',sans-serif; background:var(--surface); }
+  .global-rail { width:68px; background:var(--white); border-right:1px solid var(--border); display:flex; flex-direction:column; align-items:center; padding:16px 0; z-index:150; flex-shrink:0; transition: width 0.2s; }
+  .global-rail-content { display:flex; flex-direction:column; gap:12px; flex:1; overflow-y:auto; overflow-x:auto; width:100%; align-items:center; scrollbar-width: none; }
+  .global-rail-content::-webkit-scrollbar { display: none; }
+  .global-rail-item { width:40px; height:40px; border-radius:12px; background:transparent; display:flex; align-items:center; justify-content:center; color:var(--ink-muted); transition:all .2s; }
+  .global-rail-item:hover:not(.active) { background:var(--surface); color:var(--ink-soft); }
+  .global-rail-item.active { background:var(--surface); color:var(--item-color); background: color-mix(in srgb, var(--item-color) 15%, transparent); }
+  .global-rail-footer { margin-top:auto; padding-top:16px; border-top:1px solid var(--border); display:flex; flex-direction:column; gap:12px; align-items:center; width:100%; }
+  .settings-btn { width:40px; height:40px; border-radius:50%; background:var(--surface); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--ink); font-weight:600; font-size:12px; cursor:pointer; }
+  .app-module-shell { flex:1; display:flex; flex-direction:column; overflow-y:auto; overflow-x:hidden; position:relative; scroll-behavior:smooth; }
+  .main-content { flex:1; display:flex; flex-direction:column; width:100%; }
+
+  /* Universal Premium Skeleton */
+  .structural-loader { animation: pulseLoader 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+  @keyframes pulseLoader { 0%, 100% { opacity: 1; } 50% { opacity: .6; } }
+  .universal-skeleton { position:absolute; inset:0; z-index:10; background:var(--surface); padding:32px; display:flex; flex-direction:column; gap:24px; pointer-events: none; }
+  .skeleton-header { height: 100px; background:rgba(0,0,0,0.03); border-radius:16px; width:100%; margin-bottom:24px; }
+  .skeleton-bento { display:grid; grid-template-columns: repeat(12, 1fr); gap: 24px; }
+  .skel-box { background:rgba(0,0,0,0.03); border-radius:16px; height: 300px; }
+  .skel-large { grid-column: span 12; height: 180px; }
+  .skel-med { grid-column: span 8; }
+  .skel-small { grid-column: span 4; }
+
+  @media (max-width: 768px) {
+    .desktop-layout-wrapper { flex-direction: column; }
+    .global-rail { width: 100%; height: 60px; border-right: none; border-top: 1px solid var(--border); flex-direction: row; padding: 0; order: 10; position: fixed; bottom: 0; z-index: 1000; box-shadow: 0 -4px 12px rgba(0,0,0,0.05); }
+    .global-rail-content { flex-direction: row; gap: 4px; padding: 0 12px; align-items: center; justify-content: flex-start; }
+    .global-rail-item { width: 44px; height: 44px; flex-shrink: 0; }
+    .global-rail-footer { display: none; }
+    .app-module-shell { padding-bottom: 60px; }
+    
+    .universal-skeleton { padding: 16px; }
+    .skeleton-header { height: 80px; margin-bottom: 16px; }
+    .skeleton-bento { display: flex; flex-direction: column; gap:16px; }
+    .skel-box { height: 150px; grid-column: span 12; }
+    .skel-large { height: 100px; }
   }
 </style>
